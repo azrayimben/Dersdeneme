@@ -1,0 +1,13 @@
+{
+  "name": "AZRA | YKS 2027",
+  "short_name": "AZRA YKS",
+  "description": "Azra'nın YKS 2027 çalışma ve deneme günlüğü",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07111f",
+  "theme_color": "#091426",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

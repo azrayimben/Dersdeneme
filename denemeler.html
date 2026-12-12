@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Denemeler | AZRA YKS 2027</title>
+<link rel="manifest" href="manifest.webmanifest">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+    :root{--bg:#07111f;--panel:#0e1d31;--panel2:#132640;--line:#263b55;--gold:#d7b477;--gold2:#f0d7a7;--text:#edf2f8;--muted:#9aabc0;--blue:#8fb9e8;--green:#8bc8ae;--red:#e49b9b;--radius:20px}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#142b46 0%,transparent 38%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;min-height:100vh}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+    header{padding:18px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#233b5c,#0d1a2c);border:1px solid #627b98;display:grid;place-items:center;color:var(--gold2);font:700 28px "Playfair Display";box-shadow:0 8px 28px #0005}
+    .brand-name{font:700 19px "Playfair Display";letter-spacing:2px}.brand-sub{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:3px}
+    .top-actions{display:flex;gap:9px;align-items:center}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:12px;font-weight:600}.btn:hover{border-color:var(--gold);transform:translateY(-1px)}.btn.gold{background:linear-gradient(135deg,#e4c58d,#bd955b);color:#172235;border:0}.btn.ghost{background:transparent}
+    .install-strip{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 15px;margin:10px 0 18px;border:1px solid #344b67;background:linear-gradient(100deg,#142b45,#0d1c30);border-radius:15px}
+    .install-strip strong{font-size:13px}.install-strip small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+    .hero{border:1px solid #334a65;border-radius:26px;padding:24px;background:linear-gradient(125deg,#132944,#0c1b2f 70%);position:relative;overflow:hidden}
+    .hero:after{content:"✦";position:absolute;right:35px;top:12px;font-size:100px;color:#d7b47712}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:700}.hero h1{font:700 clamp(25px,4vw,39px) "Playfair Display";margin:8px 0}.hero p{color:var(--muted);margin:0;font-size:13px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 24px}.stat{background:#0e1d31;border:1px solid var(--line);border-radius:17px;padding:16px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font:700 25px "Playfair Display";margin-top:7px;color:var(--gold2)}.stat span{font-size:10px;color:var(--muted)}
+    .section{margin:22px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}.section-head h2{font:700 22px "Playfair Display";margin:0}.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}.card{background:linear-gradient(145deg,#102139,#0b192b);border:1px solid var(--line);border-radius:var(--radius);padding:19px}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:11px;color:var(--muted);font-weight:600}.field input,.field select,.field textarea{width:100%;background:#091729;border:1px solid #304761;border-radius:11px;padding:11px;color:var(--text);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.field textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 15px}.tab{border:1px solid var(--line);border-radius:999px;padding:9px 14px;background:transparent;color:var(--muted);font-size:12px}.tab.active{background:#d7b477;color:#142238;border-color:#d7b477;font-weight:700}
+    .entry{padding:13px 0;border-bottom:1px solid #233850;display:flex;justify-content:space-between;gap:14px;align-items:center}.entry:last-child{border:0}.entry-title{font-weight:700;font-size:13px}.entry-meta{color:var(--muted);font-size:11px;margin-top:4px}.entry-value{color:var(--gold2);font-weight:700;text-align:right;white-space:nowrap}.pill{font-size:10px;border:1px solid #39516c;border-radius:999px;padding:4px 8px;color:var(--blue);display:inline-block;margin-top:5px}
+    .empty{color:var(--muted);font-size:12px;padding:18px 0;text-align:center}.muted{color:var(--muted)}.notice{padding:11px 13px;border-radius:12px;background:#102943;color:#b8cbe0;font-size:11px;margin-bottom:12px}.hidden{display:none!important}
+    .net-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.net-grid .field input{font-variant-numeric:tabular-nums}.exam-card{padding:14px 0;border-bottom:1px solid #233850}.exam-card:last-child{border:0}.exam-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.exam-total{font:700 20px "Playfair Display";color:var(--gold2)}.delete-btn{border:1px solid #70434a;background:#351f2a;color:#f0b4b4;border-radius:9px;padding:6px 9px;font-size:12px}.delete-btn:hover{background:#512a35;border-color:#e49b9b}.subject-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.subject-chips span{background:#172b43;border-radius:8px;padding:5px 8px;color:#c4d1df;font-size:10px}
+    .chart-wrap{height:260px;position:relative}.auth-wrap{max-width:430px;margin:8vh auto}.auth-wrap .card{padding:24px}.auth-tabs{display:flex;gap:8px;margin-bottom:16px}.auth-tabs button{flex:1}
+    footer{text-align:center;padding:25px 10px 30px;color:var(--muted);font-size:12px}footer strong{color:var(--gold2);font:700 19px "Playfair Display";display:block;margin-bottom:5px}
+    #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#e2c28b;color:#142238;padding:11px 16px;border-radius:12px;font-size:12px;font-weight:700;z-index:10;display:none;max-width:90%;text-align:center}
+    @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.hero{padding:19px}.install-strip{align-items:flex-start}.top-actions .btn{padding:9px 10px;font-size:11px}.net-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:430px){.wrap{width:calc(100% - 22px)}header{align-items:flex-start}.brand-name{font-size:16px}.logo{width:42px;height:42px}.brand-sub{font-size:8px}.top-actions{flex-direction:column;align-items:stretch}.stat{padding:13px}.stat strong{font-size:22px}.card{padding:15px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}}
+  
+.page-nav{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:20px 0}
+.exam-form-wrap{display:none} .admin .exam-form-wrap{display:block}
+.trend{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0} .trend .stat{flex:1;min-width:130px}
+</style></head><body><div class="wrap">
+<header><div class="brand"><div class="logo">A</div><div><div class="brand-name">AZRA</div><div class="brand-sub">YKS 2027 · DENEME TAKİBİ</div></div></div><div class="top-actions"><span class="pill" id="viewMode">HERKESE AÇIK GÖRÜNÜM</span><button class="btn ghost hidden" id="logoutBtn">Çıkış yap</button></div></header>
+<div class="page-nav"><a class="btn ghost" href="index.html">← Ana sayfa</a><span class="pill">TYT · AYT</span></div>
+<section class="hero"><div class="eyebrow">PERFORMANS TAKİBİ</div><h1>Her deneme bir adım.</h1><p>Sonuçlarını kaydet, değişimi gör, gelişimini takip et.</p></section>
+<section class="trend">
+<div class="stat"><small>SON DENEME</small><strong id="latestNet">—</strong><span id="latestDate">Henüz kayıt yok</span></div>
+<div class="stat"><small>ÖNCEKİNE GÖRE</small><strong id="netChange">—</strong><span>Net değişimi</span></div>
+<div class="stat"><small>EN YÜKSEK NET</small><strong id="bestNet">—</strong><span>Seçili sınav türü</span></div>
+</section>
+<section class="section"><div class="section-head"><div><h2>Net gelişimim</h2><p>Denemelerini tarih sırasına göre karşılaştır.</p></div></div><div class="card">
+<div class="tabs"><button class="tab active" data-chart="TYT">TYT</button><button class="tab" data-chart="AYT">AYT</button></div>
+<div class="chart-wrap"><canvas id="netChart"></canvas></div><div id="examList" style="margin-top:15px"></div><button class="btn ghost" id="moreExamBtn" style="width:100%;margin-top:10px">Devamını gör ↓</button>
+</div></section>
+<section class="section exam-form-wrap"><div class="section-head"><div><h2>Yeni deneme ekle</h2><p>Sonuçlarını aşağıdan gir. Kaydettiğinde tüm cihazlarda görünür.</p></div></div><div class="card">
+<form id="examForm"><div class="form-grid">
+<div class="field"><label>Deneme tarihi</label><input type="date" id="examDate" required></div>
+<div class="field"><label>Deneme türü</label><select id="examType"><option value="TYT">TYT</option><option value="AYT">AYT</option></select></div>
+<div class="field full"><label>Deneme adı (isteğe bağlı)</label><input id="examName" maxlength="100" placeholder="Örn. 345 Türkiye Geneli 4"></div></div>
+<div class="notice" style="margin-top:14px">Boş bıraktığın net alanları 0 kabul edilir.</div>
+<div class="net-grid">
+<div class="field"><label>Türkçe</label><input type="number" step="0.01" id="netTurkce" value="0"></div>
+<div class="field"><label>Matematik</label><input type="number" step="0.01" id="netMatematik" value="0"></div>
+<div class="field"><label>Sosyal</label><input type="number" step="0.01" id="netSosyal" value="0"></div>
+<div class="field"><label>Fizik</label><input type="number" step="0.01" id="netFizik" value="0"></div>
+<div class="field"><label>Kimya</label><input type="number" step="0.01" id="netKimya" value="0"></div>
+<div class="field"><label>Biyoloji</label><input type="number" step="0.01" id="netBiyoloji" value="0"></div>
+</div><div class="form-actions"><button class="btn gold" type="submit">＋ Denemeyi kaydet</button></div></form>
+</div></section>
+<section class="section" id="adminSection"><div style="text-align:center"><button class="btn ghost" id="adminToggle">Yönetici girişi</button></div>
+<div id="adminLogin" class="auth-wrap hidden" style="margin:14px auto"><div class="card"><h2>Yönetici girişi</h2>
+<form id="authForm"><div class="field"><label>E-posta</label><input id="email" type="email" required value="azrayimbennn@gmail.com"></div><div class="field" style="margin-top:10px"><label>Şifre</label><input id="password" type="password" required></div><button class="btn gold" style="width:100%;margin-top:15px">Giriş yap</button></form></div></div></section>
+<footer><strong>AZRA · YKS 2027</strong><span>DENEME TAKİBİ</span></footer></div><div id="toast"></div>
+<script>
+const SUPABASE_URL="https://vwvqqbwonbnjukrblccb.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_W9aso1pz9IFYyk4oKhFUDA_fO6R28KY";
+const OWNER_UID="c7ebb44c-85e2-44d3-9067-2ce73f5ff7b9", OWNER_EMAIL="azrayimbennn@gmail.com";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+let currentUser=null, rows=[], chartType="TYT", chart=null, showAll=false;
+const $=id=>document.getElementById(id), num=v=>Number.isFinite(Number(v))?Number(v):0;
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+$("examDate").value=today();
+function toast(t){const el=$("toast");el.textContent=t;el.style.display="block";setTimeout(()=>el.style.display="none",3000)}
+function total(x){return ["turkce","matematik","sosyal","fizik","kimya","biyoloji"].reduce((a,k)=>a+num(x[k]),0)}
+async function deleteExam(id){if(!currentUser||currentUser.id!==OWNER_UID){toast("Silmek için yönetici girişi gerekli.");return}if(!confirm("Bu denemeyi silmek istediğine emin misin? Bu işlem geri alınamaz."))return;const r=await db.from("mock_exams").delete().eq("id",id).eq("user_id",currentUser.id);if(r.error){toast("Silinemedi: "+r.error.message);return}toast("Deneme silindi.");await load()}
+async function load(){const r=await db.from("mock_exams").select("*").order("exam_date",{ascending:false}).order("created_at",{ascending:false});if(r.error){toast("Yükleme hatası: "+r.error.message);return}rows=r.data||[];render()}
+function render(){const all=rows.filter(x=>x.exam_type===chartType),chron=all.slice().sort((a,b)=>a.exam_date.localeCompare(b.exam_date)),shown=showAll?all:all.slice(0,5);
+const latest=chron.at(-1),prev=chron.at(-2),best=chron.length?Math.max(...chron.map(total)):null;
+$("latestNet").textContent=latest?total(latest).toFixed(2):"—";$("latestDate").textContent=latest?new Date(latest.exam_date+"T12:00:00").toLocaleDateString("tr-TR"):"Henüz kayıt yok";
+$("netChange").textContent=latest&&prev?((total(latest)-total(prev)>0?"+":"")+ (total(latest)-total(prev)).toFixed(2)):"—";
+$("bestNet").textContent=best===null?"—":best.toFixed(2);
+$("examList").innerHTML=shown.length?shown.map(x=>`<div class="exam-card"><div class="exam-top"><div><strong>${esc(x.exam_name||x.exam_type+" denemesi")}</strong><div class="entry-meta">${new Date(x.exam_date+"T12:00:00").toLocaleDateString("tr-TR")} · ${x.exam_type}</div></div><div style="display:flex;align-items:center;gap:8px"><div class="exam-total">${total(x).toFixed(2)} net</div>${currentUser?`<button class="delete-btn" title="Denemeyi sil" aria-label="Denemeyi sil" onclick="deleteExam(${Number(x.id)})">🗑️</button>`:""}</div></div><div class="subject-chips">${[["Türkçe",x.turkce],["Mat",x.matematik],["Sosyal",x.sosyal],["Fizik",x.fizik],["Kimya",x.kimya],["Biyo",x.biyoloji]].map(([k,v])=>`<span>${k}: ${num(v).toFixed(2)}</span>`).join("")}</div></div>`).join(""):'<div class="empty">Henüz deneme kaydı yok.</div>';
+$("moreExamBtn").classList.toggle("hidden",all.length<=5);$("moreExamBtn").textContent=showAll?"Daha az göster ↑":"Devamını gör ↓";
+if(chart)chart.destroy();chart=new Chart($("netChart"),{type:"line",data:{labels:chron.map(x=>new Date(x.exam_date+"T12:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"short"})),datasets:[{label:chartType+" toplam net",data:chron.map(total),borderColor:"#d7b477",backgroundColor:"rgba(215,180,119,.12)",fill:true,tension:.3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:"#c4d1df"}}},scales:{x:{ticks:{color:"#9aabc0"}},y:{beginAtZero:true,ticks:{color:"#9aabc0"}}}}});
+}
+async function setUser(u){if(u&&(u.id!==OWNER_UID||(u.email||"").toLowerCase()!==OWNER_EMAIL)){await db.auth.signOut();toast("Bu hesap yetkili değil.");return}
+currentUser=u;document.body.classList.toggle("admin",!!u);$("logoutBtn").classList.toggle("hidden",!u);$("viewMode").textContent=u?"YÖNETİCİ MODU":"HERKESE AÇIK GÖRÜNÜM";$("adminLogin").classList.add("hidden");await load()}
+$("adminToggle").onclick=()=>$("adminLogin").classList.toggle("hidden");
+$("authForm").onsubmit=async e=>{e.preventDefault();const r=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(r.error){toast("Giriş başarısız: "+r.error.message);return}await setUser(r.data.user)};
+$("logoutBtn").onclick=async()=>{await db.auth.signOut();currentUser=null;document.body.classList.remove("admin");$("logoutBtn").classList.add("hidden");await load()};
+$("examForm").onsubmit=async e=>{e.preventDefault();if(!currentUser){toast("Önce yönetici girişi yap.");return}
+const payload={user_id:currentUser.id,exam_date:$("examDate").value,exam_type:$("examType").value,exam_name:$("examName").value.trim(),turkce:num($("netTurkce").value),matematik:num($("netMatematik").value),sosyal:num($("netSosyal").value),fizik:num($("netFizik").value),kimya:num($("netKimya").value),biyoloji:num($("netBiyoloji").value)};
+const r=await db.from("mock_exams").insert(payload);if(r.error){toast("Kaydedilemedi: "+r.error.message);return}toast("Deneme tüm cihazlara kaydedildi.");$("examForm").reset();$("examDate").value=today();await load()};
+$("moreExamBtn").onclick=()=>{showAll=!showAll;render()};
+document.querySelectorAll("[data-chart]").forEach(b=>b.onclick=()=>{chartType=b.dataset.chart;showAll=false;document.querySelectorAll("[data-chart]").forEach(x=>x.classList.toggle("active",x===b));render()});
+db.channel("azra-exams-live").on("postgres_changes",{event:"*",schema:"public",table:"mock_exams"},()=>load()).subscribe();
+db.auth.getSession().then(({data})=>data.session?.user?setUser(data.session.user):load());
+db.auth.onAuthStateChange((_e,s)=>{if(s?.user&&!currentUser)setUser(s.user);else if(!s&&!currentUser){document.body.classList.remove("admin");load()}});
+</script></body></html>
