@@ -208,11 +208,21 @@
     const dates=[...new Set([...studyRows.map(x=>x.study_date),...questionRows.map(x=>x.study_date)])].sort((a,b)=>b.localeCompare(a));
     $("recordCount").textContent=dates.length+" gün";
     const shown=showAllStudy?dates:dates.slice(0,5);
-    if(!shown.length){$("studyList").innerHTML='<div class="empty">Henüz kayıt yok. İlk çalışma kaydını ekle!</div>';$("moreStudyBtn").classList.add("hidden");return}
+    if(!shown.length){$("studyList").innerHTML='<div class="empty">Henüz kayıt yok. İlk çalışma kaydını ekle!</div>';$ ("moreStudyBtn").classList.add("hidden");return}
     $("studyList").innerHTML=shown.map(date=>{
       const sessions=studyRows.filter(x=>x.study_date===date),questions=questionRows.filter(x=>x.study_date===date);
+      const groups=new Map();
+      const getGroup=(key,label)=>{if(!groups.has(key))groups.set(key,{label,sessions:[],questions:[]});return groups.get(key)};
+      sessions.forEach(x=>{const n=parseNote(x.note),parts=(n.type||"Çalışma").split(" · ");const subject=parts[0]||"Çalışma";const g=getGroup(subject.toLocaleLowerCase("tr-TR"),subject+(parts[1]?" · "+parts[1]:""));g.sessions.push(x)});
+      questions.forEach(x=>{const subject=x.subject||"Genel";const g=getGroup(subject.toLocaleLowerCase("tr-TR"),subject);g.questions.push(x)});
+      const lines=[...groups.values()].map(g=>{
+        const seconds=g.sessions.reduce((a,x)=>a+safeNum(x.duration_seconds),0),qcount=g.questions.reduce((a,x)=>a+safeNum(x.question_count),0);
+        const sessionDeletes=g.sessions.map(x=>currentUser?`<button class="delete-btn" title="Çalışma süresini sil" aria-label="Çalışma süresini sil" onclick="deleteRow('study_sessions',${Number(x.id)},'Çalışma')">🗑️</button>`:"").join("");
+        const questionDeletes=g.questions.map(x=>currentUser?`<button class="delete-btn" title="Soru kaydını sil" aria-label="Soru kaydını sil" onclick="deleteRow('question_logs',${Number(x.id)},'Soru çözümü')">🗑️</button>`:"").join("");
+        const meta=[seconds>0?`${durationText(seconds)} çalıştı`:"",qcount>0?`${qcount.toLocaleString("tr-TR")} soru çözdü`:""].filter(Boolean).join(" · ");
+        return `<div class="entry"><div><div class="entry-title">${esc(g.label)}</div><div class="entry-meta">${esc(meta||"Kayıt")}</div></div><div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end">${seconds>0?`<span class="entry-value">${durationText(seconds)}</span>${sessionDeletes}`:""}${qcount>0?`<span class="entry-value">${qcount.toLocaleString("tr-TR")} soru</span>${questionDeletes}`:""}</div></div>`;
+      }).join("");
       const seconds=sessions.reduce((a,x)=>a+safeNum(x.duration_seconds),0),qcount=questions.reduce((a,x)=>a+safeNum(x.question_count),0);
-      const lines=[...sessions.map(x=>{const n=parseNote(x.note);return `<div class="entry"><div><div class="entry-title">${esc(n.type)}</div><div class="entry-meta">${esc(n.detail||"Çalışma oturumu")}</div></div><div style="display:flex;align-items:center"><div class="entry-value">${durationText(x.duration_seconds)}</div>${currentUser?`<button class="delete-btn" title="Çalışma kaydını sil" aria-label="Çalışma kaydını sil" onclick="deleteRow('study_sessions',${Number(x.id)},'Çalışma')">🗑️</button>`:""}</div></div>`}),...questions.map(x=>`<div class="entry"><div><div class="entry-title">${esc(x.subject)} · Soru çözümü</div><div class="entry-meta">${esc(x.exam_type==="GENEL"?"Genel":x.exam_type)} çalışma</div></div><div style="display:flex;align-items:center"><div class="entry-value">${safeNum(x.question_count)} soru</div>${currentUser?`<button class="delete-btn" title="Soru kaydını sil" aria-label="Soru kaydını sil" onclick="deleteRow('question_logs',${Number(x.id)},'Soru çözümü')">🗑️</button>`:""}</div></div>` )].join("");
       return `<div class="exam-card"><div class="exam-top"><strong>${dateTR(date)}</strong><span class="pill">${qcount.toLocaleString("tr-TR")} soru · ${durationText(seconds)}</span></div>${lines}</div>`;
     }).join("");
     $("moreStudyBtn").classList.toggle("hidden",dates.length<=5);$("moreStudyBtn").textContent=showAllStudy?"Daha az göster ↑":"Devamını gör ↓";
