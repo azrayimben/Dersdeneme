@@ -33,3 +33,20 @@ Bu sürüm, mevcut `study_sessions` ve `question_logs` tablolarını kullanır. 
 - `mock_exams`: `user_id`, `exam_date`, `exam_type`, `exam_name`, `turkce`, `matematik`, `sosyal`, `fizik`, `kimya`, `biyoloji`, `created_at`
 
 SQL, mevcut tabloların daha önce oluşturulduğunu varsayar. Henüz yoklarsa mevcut tablo yapısını önce oluşturmak gerekir.
+
+
+## Soru Günlüğü kurulumu
+1. Supabase Dashboard → SQL Editor → New query bölümünde `question_diary_setup.sql` dosyasının tamamını çalıştır. (İstersen aynı kod `schema.sql` dosyasının sonuna da eklendi.)
+2. ZIP içindeki tüm HTML dosyalarını sitenin ana dizinine yükle.
+3. Ana sayfada Soru günlüğüm bağlantısı görünür. Matematik, Fizik, Kimya ve Biyoloji ayrı sayfalara açılır.
+4. Yönetici girişi yaptıktan sonra ders sayfasında soru fotoğrafı, isteğe bağlı çözüm fotoğrafı ve açıklama ekleyebilirsin. Kayıt tarihi fotoğrafların üstünde görünür.
+5. Ziyaretçiler kayıtları görebilir; ekleme ve silme yalnızca belirtilen yönetici UID'sine açıktır. Fotoğraflar `question-diary` Storage bucket'ında tutulur.
+
+Not: Supabase projesinin Auth ayarlarında bu e-posta ile giriş yapabilen kullanıcı UID'si `c7ebb44c-85e2-44d3-9067-2ce73f5ff7b9` olmalıdır.
+
+
+## Tema ve yönetici girişi güncellemesi
+- Soru günlüğü ve ders arşivleri ana sitenin gece laciverti / antik altın temasına uyarlandı.
+- Yönetici giriş formu sayfanın en altındaki küçük “Yönetici girişi” bağlantısına tıklanınca açılır.
+- Giriş formu varsayılan olarak kapalıdır; soru ekleme alanları yalnızca doğru yönetici hesabıyla giriş yapıldığında görünür.
+- Güncellenen önbellek sürümü nedeniyle eski sayfa stilleri yenilenir. Gerekirse siteyi kapatıp yeniden açın veya sert yenileme yapın.

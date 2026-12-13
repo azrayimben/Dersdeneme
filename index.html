@@ -90,6 +90,15 @@
 
     <section class="section">
       <div class="card" style="text-align:center">
+        <div class="eyebrow">SUBJECT NOTEBOOK</div>
+        <h2>Soru günlüğüm</h2>
+        <p>Çözdüğün soruları, çözüm fotoğraflarını ve kendi açıklamalarını derslere göre arşivle.</p>
+        <a class="btn gold" href="soru-gunlugu.html">Soru günlüğüne git →</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card" style="text-align:center">
         <h2>Deneme sonuçlarını takip et</h2>
         <p>TYT ve AYT denemelerini kaydet, net gelişimini grafiklerle incele.</p>
         <a class="btn gold" href="denemeler.html">Denemeler sayfasına git →</a>
@@ -135,7 +144,7 @@
   function toast(msg){const el=$("toast");el.textContent=msg;el.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display="none",3000)}
   function safeNum(v){const n=Number(v);return Number.isFinite(n)?n:0}
   function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-  function dateTR(s){return new Date(s+"T12:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"})}
+  function dateTR(s){return new Date(s+"T12:00:00").toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
   function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return isoToday(d)}
   function durationText(seconds){const m=Math.round(seconds/60);return `${Math.floor(m/60)} sa ${m%60} dk`}
   function parseNote(note){const bits=(note||"").split(" | ");return {type:bits[0]||"Çalışma",detail:bits.slice(1).join(" | ")}}
