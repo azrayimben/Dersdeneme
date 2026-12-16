@@ -60,3 +60,17 @@ Not: Supabase projesinin Auth ayarlarında bu e-posta ile giriş yapabilen kulla
 - PWA ve Service Worker yalnızca HTTPS üzerinde (veya localhost'ta) çalışır. ZIP'i açıp tüm dosyaları aynı klasör yapısıyla GitHub Pages, Netlify ya da Vercel'e yükleyin.
 - Çevrimdışı kayıtların Supabase'e gönderilebilmesi için daha önce yönetici hesabıyla çevrimiçiyken giriş yapılmış olmalı; oturum süresi dolmuşsa yeniden giriş gerekir.
 - Önemli: Çevrimdışı önbellek cihaz/tarayıcı bazındadır. Tarayıcı verileri silinirse henüz eşitlenmemiş kuyruk da silinebilir. İlk kez açılan bir cihazın önceden indirilmemiş sayfaları ve harici kütüphaneleri internet olmadan indirmesi mümkün değildir.
+
+
+## Android ana ekrana uygulama olarak yükleme
+
+Bu proje APK değildir; HTTPS üzerinden sunulan bir PWA'dır. Android Chrome'da siteyi açıp
+**Uygulamayı yükle** düğmesine dokun. Chrome uygun görürse kendi sistem yükleme penceresini
+açar. Kullanıcının onayı olmadan web sayfasının ana ekrana sessizce simge bırakmasına izin
+verilmez. Düğme yükleme olanağı henüz sunulmadıysa Chrome menüsünden **Uygulamayı yükle**
+veya **Ana ekrana ekle** seçeneğini gösterir.
+
+GitHub Pages kullanıyorsan bu klasörün içindeki dosyaların tamamını, klasör yapısını
+koruyarak repository'nin yayınlanan kök dizinine yükle. HTTPS zorunludur. Değişikliklerden
+sonra Chrome'da siteyi yenile; eski service worker önbelleği görünüyorsa site verilerini
+temizleyip tekrar aç.

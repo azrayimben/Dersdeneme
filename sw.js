@@ -1,5 +1,5 @@
-const CACHE_NAME="azra-yks-2027-offline-v9";
-const CORE=["./","./index.html","./denemeler.html","./soru-gunlugu.html","./soru-matematik.html","./soru-fizik.html","./soru-kimya.html","./soru-biyoloji.html","./manifest.webmanifest","./icon.svg","./offline.js"];
+const CACHE_NAME="azra-yks-2027-offline-v10";
+const CORE=["./","./index.html","./denemeler.html","./soru-gunlugu.html","./soru-matematik.html","./soru-fizik.html","./soru-kimya.html","./soru-biyoloji.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./offline.js"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(CORE)).catch(()=>{}));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE_NAME).map(k=>caches.delete(k)))));self.clients.claim()});
 self.addEventListener("fetch",e=>{

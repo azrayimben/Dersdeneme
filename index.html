@@ -42,7 +42,7 @@
     .hero{padding:27px 30px 23px}.daily-quote{position:relative;max-width:760px;padding:2px 54px 8px 0;min-height:118px}.quote-mark{position:absolute;right:15px;top:-18px;font:700 110px Georgia,serif;color:#d7b47725}.daily-quote blockquote{position:relative;margin:0;font:700 clamp(23px,3.2vw,34px)/1.28 "Playfair Display",serif;color:#f1dfbd;max-width:700px}.quote-author{margin-top:10px;color:#d7b477;font-size:13px;font-weight:700;letter-spacing:.04em}.quote-date{margin-top:4px;color:#9aabc0;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
     .hero>p{margin-top:10px}.stat strong{font-size:28px}.stat{padding:18px}.exam-card{padding:17px 0;border-bottom:1px solid #53677e}.exam-top>strong{display:inline-block;color:#f0d7a7;background:linear-gradient(110deg,#263b55,#172b43);border:1px solid #806b4d;border-radius:10px;padding:8px 12px;font:700 16px "DM Sans",sans-serif;letter-spacing:.01em}.exam-top>.pill{font-size:11px;padding:7px 11px;color:#f0d7a7;border-color:#806b4d;background:#17283d}.entry{border-bottom-color:#344b63}.exam-card{border-bottom:2px solid #c49b57;padding:19px 0 21px;margin-bottom:5px}.exam-card:last-child{border-bottom:0}.week-summary{display:flex;align-items:center;gap:10px;margin:8px 0 12px;padding:12px 15px;border:1px solid #b99151;border-left:4px solid #e0bd78;border-radius:12px;background:linear-gradient(110deg,#26364b,#17283d);color:#f3dfb8;font-size:13px;font-weight:800;letter-spacing:.015em;box-shadow:0 5px 16px #0002}.week-summary .week-icon{font-size:18px}.week-summary strong{font:700 18px "Playfair Display",serif;color:#f5d99e;margin-left:auto;white-space:nowrap}.entry-main{min-width:0;flex:1}.entry-title{font-size:14px}.entry-meta{line-height:1.55}.entry-meta.entry-note{white-space:pre-wrap;overflow-wrap:anywhere;max-width:720px;color:#c9d4e1;font-size:12px}.entry-value{font-size:15px}.note-details{margin-top:6px;color:#c9d4e1;font-size:11px}.note-details summary{width:max-content;cursor:pointer;color:#d7b477;font-weight:700;list-style:none}.note-details summary:after{content:" +"}.note-details[open] summary:after{content:" −"}.note-details div{margin-top:6px;white-space:pre-wrap;line-height:1.6;max-width:680px;color:#b9c8d8}.feature-link{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-width:min(330px,100%);padding:16px 23px;border-radius:14px;font-size:15px;box-shadow:0 9px 24px #0004}.feature-link span{font-size:20px}.section .card[style*="text-align:center"]{padding:28px 18px}.section .card[style*="text-align:center"] h2{font:700 25px "Playfair Display"}.section .card[style*="text-align:center"] p{color:#aebdd0;max-width:560px;margin:9px auto 18px;line-height:1.6}
     @media(max-width:600px){.week-summary{font-size:11px;padding:11px 12px}.week-summary strong{font-size:16px}.hero{padding:22px 19px}.daily-quote{min-height:130px;padding-right:28px}.quote-mark{right:0;font-size:85px}.daily-quote blockquote{font-size:24px}.exam-top>strong{font-size:13px;padding:7px 9px}.exam-top>.pill{font-size:9px}.entry-value{font-size:13px}.feature-link{width:100%;min-width:0}}
-   .install-actions{display:flex;flex-direction:column;align-items:stretch;gap:7px;min-width:142px}.install-shortcut,.install-download{font-size:11px!important;padding:8px 12px!important;min-height:34px;line-height:1.2;text-align:center;text-decoration:none}.install-shortcut{width:100%}.install-download{display:block}
+   .install-actions{display:flex;flex-direction:column;align-items:stretch;gap:7px;min-width:142px}.install-shortcut{width:100%;font-size:11px!important;padding:8px 12px!important;min-height:34px;line-height:1.2;text-align:center}
 </style>
 <script src="offline.js"></script></head>
 <body>
@@ -54,7 +54,7 @@
 
   <div class="install-strip" id="installStrip">
     <div><strong>✦ Uygulamayı cihazına ekle</strong><small>Ana ekrandan tek dokunuşla aç. İnternet üzerinden verilerin eşitlenir.</small></div>
-    <div class="install-actions"><button class="btn gold install-shortcut" id="installBtn">Kısayol oluştur</button><a class="btn ghost install-download" href="./AZRA-YKS-2027-PWA.zip" download>↓ Uygulamayı indir</a></div>
+    <div class="install-actions"><button class="btn gold install-shortcut" id="installBtn" type="button">Uygulamayı yükle</button></div>
   </div>
 
   <main id="appView">
@@ -287,12 +287,39 @@
     $("countdown").textContent=`2027 YKS'ye ${days.toLocaleString("tr-TR")} gün kaldı · Tarih, ÖSYM takvimi kesinleşince güncellenmelidir.`;
   }
   countdown();
-  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e});
-  $("installBtn").onclick=async()=>{
-    if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null}
-    else if(/iphone|ipad|ipod/i.test(navigator.userAgent)){toast("Safari paylaş menüsü → Ana Ekrana Ekle seçeneğini kullan.")}
-    else if(!window.matchMedia("(display-mode: standalone)").matches){toast("Tarayıcı menüsünden 'Uygulamayı yükle' veya 'Ana ekrana ekle' seçeneğini seç.")}
-    else toast("Uygulama zaten ana ekranda.");
+  const installButton = $("installBtn");
+  const isInstalled = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    deferredPrompt = event;
+    installButton.textContent = "Uygulamayı yükle";
+  });
+  window.addEventListener("appinstalled", () => {
+    deferredPrompt = null;
+    installButton.textContent = "Uygulama yüklendi";
+    toast("AZRA ana ekranına eklendi.");
+  });
+  installButton.onclick = async () => {
+    if (isInstalled()) {
+      toast("AZRA zaten uygulama olarak yüklü.");
+      return;
+    }
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      if (choice && choice.outcome === "accepted") {
+        installButton.textContent = "Yükleniyor…";
+      } else {
+        toast("Yükleme iptal edildi. İstediğinde tekrar deneyebilirsin.");
+      }
+      return;
+    }
+    if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
+      toast("Safari'de Paylaş → Ana Ekrana Ekle seçeneğini kullan.");
+    } else {
+      toast("Chrome menüsünü (⋮) açıp 'Uygulamayı yükle' veya 'Ana ekrana ekle' seçeneğine dokun.");
+    }
   };
   if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
   db.auth.getSession().then(({data})=>{if(data.session?.user)setAdmin(data.session.user);else loadAll()});
