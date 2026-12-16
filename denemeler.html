@@ -32,7 +32,7 @@
 .page-nav{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:20px 0}
 .exam-form-wrap{display:none} .admin .exam-form-wrap{display:block}
 .trend{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0} .trend .stat{flex:1;min-width:130px}
-</style></head><body><div class="wrap">
+</style><script src="offline.js"></script></head><body><div class="wrap">
 <header><div class="brand"><div class="logo">A</div><div><div class="brand-name">AZRA</div><div class="brand-sub">YKS 2027 · DENEME TAKİBİ</div></div></div><div class="top-actions"><span class="pill" id="viewMode">HERKESE AÇIK GÖRÜNÜM</span><button class="btn ghost hidden" id="logoutBtn">Çıkış yap</button></div></header>
 <div class="page-nav"><a class="btn ghost" href="index.html">← Ana sayfa</a><span class="pill">TYT · AYT</span></div>
 <section class="hero"><div class="eyebrow">PERFORMANS TAKİBİ</div><h1>Her deneme bir adım.</h1><p>Sonuçlarını kaydet, değişimi gör, gelişimini takip et.</p></section>
@@ -68,7 +68,7 @@
 const SUPABASE_URL="https://vwvqqbwonbnjukrblccb.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_W9aso1pz9IFYyk4oKhFUDA_fO6R28KY";
 const OWNER_UID="c7ebb44c-85e2-44d3-9067-2ce73f5ff7b9", OWNER_EMAIL="azrayimbennn@gmail.com";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const db=window.AzraOffline.wrapClient(window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY));
 let currentUser=null, rows=[], chartType="TYT", chart=null, showAll=false;
 const $=id=>document.getElementById(id), num=v=>Number.isFinite(Number(v))?Number(v):0;
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

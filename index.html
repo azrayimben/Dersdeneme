@@ -29,7 +29,7 @@
     .section{margin:22px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}.section-head h2{font:700 22px "Playfair Display";margin:0}.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}.card{background:linear-gradient(145deg,#102139,#0b192b);border:1px solid var(--line);border-radius:var(--radius);padding:19px}
     .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:11px;color:var(--muted);font-weight:600}.field input,.field select,.field textarea{width:100%;background:#091729;border:1px solid #304761;border-radius:11px;padding:11px;color:var(--text);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.field textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
     .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 15px}.tab{border:1px solid var(--line);border-radius:999px;padding:9px 14px;background:transparent;color:var(--muted);font-size:12px}.tab.active{background:#d7b477;color:#142238;border-color:#d7b477;font-weight:700}
-    .entry{padding:13px 0;border-bottom:1px solid #233850;display:flex;justify-content:space-between;gap:14px;align-items:center}.entry:last-child{border:0}.entry-title{font-weight:700;font-size:13px}.entry-meta{color:var(--muted);font-size:11px;margin-top:4px}.entry-value{color:var(--gold2);font-weight:700;text-align:right;white-space:nowrap}.delete-btn{border:1px solid #70434a;background:#351f2a;color:#f0b4b4;border-radius:9px;padding:6px 9px;font-size:12px;margin-left:8px}.delete-btn:hover{background:#512a35;border-color:#e49b9b}.pill{font-size:10px;border:1px solid #39516c;border-radius:999px;padding:4px 8px;color:var(--blue);display:inline-block;margin-top:5px}
+    .entry{padding:15px 0;border-bottom:1px solid #233850;display:flex;justify-content:space-between;gap:14px;align-items:center}.entry:last-child{border:0}.entry-title{font-weight:700;font-size:13px}.entry-meta{color:var(--muted);font-size:11px;margin-top:4px}.entry-value{color:var(--gold2);font-weight:700;text-align:right;white-space:nowrap}.delete-btn{border:1px solid #70434a;background:#351f2a;color:#f0b4b4;border-radius:9px;padding:6px 9px;font-size:12px;margin-left:8px}.delete-btn:hover{background:#512a35;border-color:#e49b9b}.pill{font-size:10px;border:1px solid #39516c;border-radius:999px;padding:4px 8px;color:var(--blue);display:inline-block;margin-top:5px}
     .empty{color:var(--muted);font-size:12px;padding:18px 0;text-align:center}.muted{color:var(--muted)}.notice{padding:11px 13px;border-radius:12px;background:#102943;color:#b8cbe0;font-size:11px;margin-bottom:12px}.hidden{display:none!important}
     .net-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.net-grid .field input{font-variant-numeric:tabular-nums}.exam-card{padding:14px 0;border-bottom:1px solid #233850}.exam-card:last-child{border:0}.exam-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.exam-total{font:700 20px "Playfair Display";color:var(--gold2)}.subject-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.subject-chips span{background:#172b43;border-radius:8px;padding:5px 8px;color:#c4d1df;font-size:10px}
     .chart-wrap{height:260px;position:relative}.auth-wrap{max-width:430px;margin:8vh auto}.auth-wrap .card{padding:24px}.auth-tabs{display:flex;gap:8px;margin-bottom:16px}.auth-tabs button{flex:1}
@@ -37,8 +37,14 @@
     #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#e2c28b;color:#142238;padding:11px 16px;border-radius:12px;font-size:12px;font-weight:700;z-index:10;display:none;max-width:90%;text-align:center}
     @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.hero{padding:19px}.install-strip{align-items:flex-start}.top-actions .btn{padding:9px 10px;font-size:11px}.net-grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:430px){.wrap{width:calc(100% - 22px)}header{align-items:flex-start}.brand-name{font-size:16px}.logo{width:42px;height:42px}.brand-sub{font-size:8px}.top-actions{flex-direction:column;align-items:stretch}.stat{padding:13px}.stat strong{font-size:22px}.card{padding:15px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}}
-  </style>
-</head>
+
+    /* Klasik gece mavisi ve antik altın dokunuşları */
+    .hero{padding:27px 30px 23px}.daily-quote{position:relative;max-width:760px;padding:2px 54px 8px 0;min-height:118px}.quote-mark{position:absolute;right:15px;top:-18px;font:700 110px Georgia,serif;color:#d7b47725}.daily-quote blockquote{position:relative;margin:0;font:700 clamp(23px,3.2vw,34px)/1.28 "Playfair Display",serif;color:#f1dfbd;max-width:700px}.quote-author{margin-top:10px;color:#d7b477;font-size:13px;font-weight:700;letter-spacing:.04em}.quote-date{margin-top:4px;color:#9aabc0;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+    .hero>p{margin-top:10px}.stat strong{font-size:28px}.stat{padding:18px}.exam-card{padding:17px 0;border-bottom:1px solid #53677e}.exam-top>strong{display:inline-block;color:#f0d7a7;background:linear-gradient(110deg,#263b55,#172b43);border:1px solid #806b4d;border-radius:10px;padding:8px 12px;font:700 16px "DM Sans",sans-serif;letter-spacing:.01em}.exam-top>.pill{font-size:11px;padding:7px 11px;color:#f0d7a7;border-color:#806b4d;background:#17283d}.entry{border-bottom-color:#344b63}.exam-card{border-bottom:2px solid #c49b57;padding:19px 0 21px;margin-bottom:5px}.exam-card:last-child{border-bottom:0}.week-summary{display:flex;align-items:center;gap:10px;margin:8px 0 12px;padding:12px 15px;border:1px solid #b99151;border-left:4px solid #e0bd78;border-radius:12px;background:linear-gradient(110deg,#26364b,#17283d);color:#f3dfb8;font-size:13px;font-weight:800;letter-spacing:.015em;box-shadow:0 5px 16px #0002}.week-summary .week-icon{font-size:18px}.week-summary strong{font:700 18px "Playfair Display",serif;color:#f5d99e;margin-left:auto;white-space:nowrap}.entry-main{min-width:0;flex:1}.entry-title{font-size:14px}.entry-meta{line-height:1.55}.entry-meta.entry-note{white-space:pre-wrap;overflow-wrap:anywhere;max-width:720px;color:#c9d4e1;font-size:12px}.entry-value{font-size:15px}.note-details{margin-top:6px;color:#c9d4e1;font-size:11px}.note-details summary{width:max-content;cursor:pointer;color:#d7b477;font-weight:700;list-style:none}.note-details summary:after{content:" +"}.note-details[open] summary:after{content:" −"}.note-details div{margin-top:6px;white-space:pre-wrap;line-height:1.6;max-width:680px;color:#b9c8d8}.feature-link{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-width:min(330px,100%);padding:16px 23px;border-radius:14px;font-size:15px;box-shadow:0 9px 24px #0004}.feature-link span{font-size:20px}.section .card[style*="text-align:center"]{padding:28px 18px}.section .card[style*="text-align:center"] h2{font:700 25px "Playfair Display"}.section .card[style*="text-align:center"] p{color:#aebdd0;max-width:560px;margin:9px auto 18px;line-height:1.6}
+    @media(max-width:600px){.week-summary{font-size:11px;padding:11px 12px}.week-summary strong{font-size:16px}.hero{padding:22px 19px}.daily-quote{min-height:130px;padding-right:28px}.quote-mark{right:0;font-size:85px}.daily-quote blockquote{font-size:24px}.exam-top>strong{font-size:13px;padding:7px 9px}.exam-top>.pill{font-size:9px}.entry-value{font-size:13px}.feature-link{width:100%;min-width:0}}
+   .install-actions{display:flex;flex-direction:column;align-items:stretch;gap:7px;min-width:142px}.install-shortcut,.install-download{font-size:11px!important;padding:8px 12px!important;min-height:34px;line-height:1.2;text-align:center;text-decoration:none}.install-shortcut{width:100%}.install-download{display:block}
+</style>
+<script src="offline.js"></script></head>
 <body>
 <div class="wrap">
   <header>
@@ -48,21 +54,21 @@
 
   <div class="install-strip" id="installStrip">
     <div><strong>✦ Uygulamayı cihazına ekle</strong><small>Ana ekrandan tek dokunuşla aç. İnternet üzerinden verilerin eşitlenir.</small></div>
-    <button class="btn gold" id="installBtn">Kısayol oluştur</button>
+    <div class="install-actions"><button class="btn gold install-shortcut" id="installBtn">Kısayol oluştur</button><a class="btn ghost install-download" href="./AZRA-YKS-2027-PWA.zip" download>↓ Uygulamayı indir</a></div>
   </div>
 
   <main id="appView">
     <section class="hero">
       <div class="eyebrow" id="todayLabel">YKS 2027 • HEDEFİNE DOĞRU</div>
-      <h1>Her gün biraz daha ileri.</h1>
+      <div class="daily-quote"><div class="quote-mark">“</div><blockquote id="dailyQuote">Kendini bil.</blockquote><div class="quote-author" id="quoteAuthor">— Sokrates</div><div class="quote-date" id="quoteDate"></div></div>
       <p id="welcomeText">Çalışmalarını kaydet, gelişimini takip et.</p>
     </section>
 
     <section class="stats">
       <div class="stat"><small>BU HAFTA SORU</small><strong id="weekQuestions">0</strong><span>Çözülen toplam soru</span></div>
       <div class="stat"><small>BU HAFTA SÜRE</small><strong id="weekTime">0 sa</strong><span>Toplam çalışma</span></div>
-      <div class="stat"><small>TOPLAM SORU</small><strong id="allQuestions">0</strong><span>Tüm kayıtların</span></div>
-      <div class="stat"><small>ÇALIŞMA GÜNÜ</small><strong id="studyDays">0</strong><span>Kayıt girilen gün</span></div>
+      <div class="stat"><small>BU HAFTA ÇALIŞMA GÜNÜ</small><strong id="weekDays">0</strong><span>Çalışma yapılan gün</span></div>
+      <div class="stat"><small>TOPLAM ÇALIŞMA GÜNÜ</small><strong id="studyDays">0</strong><span>Kayıt girilen gün</span></div>
     </section>
 
     <section class="section admin-only hidden">
@@ -71,12 +77,12 @@
         <form id="studyForm">
           <div class="form-grid">
             <div class="field"><label>Tarih</label><input type="date" id="studyDate" required></div>
-            <div class="field"><label>Ders</label><select id="studySubject" required><option value="Matematik">Matematik</option><option value="Geometri">Geometri</option><option value="Fizik">Fizik</option><option value="Kimya">Kimya</option><option value="Biyoloji">Biyoloji</option><option value="Türkçe">Türkçe</option><option value="Tarih">Tarih</option><option value="Coğrafya">Coğrafya</option><option value="Felsefe">Felsefe</option><option value="Din Kültürü">Din Kültürü</option></select></div>
+            <div class="field"><label>Ders</label><select id="studySubject" required><option value="Matematik">Matematik</option><option value="Problemler">Problemler</option><option value="Geometri">Geometri</option><option value="Fizik">Fizik</option><option value="Kimya">Kimya</option><option value="Biyoloji">Biyoloji</option><option value="Türkçe">Türkçe</option><option value="Tarih">Tarih</option><option value="Coğrafya">Coğrafya</option><option value="Felsefe">Felsefe</option><option value="Din Kültürü">Din Kültürü</option></select></div>
             <div class="field"><label>Çalışma türü</label><select id="studyType"><option value="Soru çözümü">Soru çözümü</option><option value="Konu anlatımı">Konu anlatımı</option><option value="Tekrar">Tekrar</option><option value="Deneme analizi">Deneme analizi</option><option value="Video ders">Video ders</option></select></div>
             <div class="field"><label>Süre (saat)</label><input type="number" id="hours" min="0" max="24" value="0"></div>
             <div class="field"><label>Süre (dakika)</label><input type="number" id="minutes" min="0" max="59" value="40"></div>
             <div class="field"><label>Soru sayısı (yoksa 0)</label><input type="number" id="questionCount" min="0" max="10000" value="0"></div>
-            <div class="field full"><label>Konu / açıklama</label><input id="studyNote" maxlength="250" placeholder="Örn. Polinomlar – test 3, fonksiyon tekrarı..."></div>
+            <div class="field full"><label>Konu / açıklama</label><textarea id="studyNote" maxlength="1200" rows="3" placeholder="Örn. Polinomlar – test 3, fonksiyon tekrarı..."></textarea></div>
           </div>
           <div class="form-actions"><button class="btn gold" type="submit">＋ Kaydı ekle</button></div>
         </form>
@@ -93,7 +99,7 @@
         <div class="eyebrow">SUBJECT NOTEBOOK</div>
         <h2>Soru günlüğüm</h2>
         <p>Çözdüğün soruları, çözüm fotoğraflarını ve kendi açıklamalarını derslere göre arşivle.</p>
-        <a class="btn gold" href="soru-gunlugu.html">Soru günlüğüne git →</a>
+        <a class="btn gold feature-link" href="soru-gunlugu.html">✦ Soru günlüğüne git <span>→</span></a>
       </div>
     </section>
 
@@ -101,7 +107,7 @@
       <div class="card" style="text-align:center">
         <h2>Deneme sonuçlarını takip et</h2>
         <p>TYT ve AYT denemelerini kaydet, net gelişimini grafiklerle incele.</p>
-        <a class="btn gold" href="denemeler.html">Denemeler sayfasına git →</a>
+        <a class="btn gold feature-link" href="denemeler.html">✦ Denemeler sayfasına git <span>→</span></a>
       </div>
     </section>
     <div style="display:none" aria-hidden="true">
@@ -131,16 +137,29 @@
   // Supabase proje bilgilerini kendi projenle doldur.
   const SUPABASE_URL = "https://vwvqqbwonbnjukrblccb.supabase.co";
   const SUPABASE_ANON_KEY = "sb_publishable_W9aso1pz9IFYyk4oKhFUDA_fO6R28KY";
-  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const db = window.AzraOffline.wrapClient(window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY));
   const OWNER_UID = "c7ebb44c-85e2-44d3-9067-2ce73f5ff7b9";
   const OWNER_EMAIL = "azrayimbennn@gmail.com";
 
-  let currentUser = null, liveChannel = null, studyRows = [], questionRows = [], examRows = [], showAllStudy = false, showAllExams = false, chartType = "TYT", chart = null, deferredPrompt = null;
+  let currentUser = null, liveChannel = null, studyRows = [], questionRows = [], examRows = [], studyVisibleCount = 5, showAllExams = false, chartType = "TYT", chart = null, deferredPrompt = null;
   const $ = id => document.getElementById(id);
   const today = new Date();
   const isoToday = d => { const x = new Date(d); return new Date(x.getTime()-x.getTimezoneOffset()*60000).toISOString().slice(0,10); };
   $("studyDate").value = isoToday(today); $("examDate").value = isoToday(today);
   $("todayLabel").textContent = new Intl.DateTimeFormat("tr-TR",{weekday:"long",day:"numeric",month:"long"}).format(today).toLocaleUpperCase("tr-TR") + " · YKS 2027";
+  const dailyQuotes=[
+    ["Kendini bil.","Sokrates"],["Hayat, incelenmeye değer.","Sokrates"],["Düşünüyorum, öyleyse varım.","René Descartes"],["Bilgi güçtür.","Francis Bacon"],["Bilim, düzenlenmiş bilgidir.","Herbert Spencer"],
+    ["Hayal gücü bilgiden daha önemlidir.","Albert Einstein"],["Önemli olan soru sormayı bırakmamaktır.","Albert Einstein"],["Doğada hiçbir şey amaçsız değildir.","Aristoteles"],["Eğitimin kökleri acı, meyveleri tatlıdır.","Aristoteles"],["Küçük fırsatlar çoğu zaman büyük işlerin başlangıcıdır.","Demosthenes"],
+    ["En büyük zafer, insanın kendini yenmesidir.","Platon'a atfedilen düşünce"],["Bilmediğini bilmek, gerçek bilgeliğin başlangıcıdır.","Sokrates'e atfedilen söz"],["Bir şeyi gerçekten bilmek, onu nedenleriyle bilmektir.","Aristoteles"],["Doğru soruyu sormak, cevabın yarısıdır.","Bilimsel düşünce ilkesi"],["Şüphe, bilginin başlangıcıdır.","René Descartes"],
+    ["Bilim, kuşaktan kuşağa büyüyen bir yapıdır.","Isaac Newton'un düşüncesi"],["Daha uzağı gördüysem devlerin omuzlarında durduğum içindir.","Isaac Newton"],["Hiçbir şeyden korkmuyorum; yalnızca anlamaya çalışıyorum.","Marie Curie"],["Bilimde korkulacak bir şey yoktur; anlaşılacak şeyler vardır.","Marie Curie'ye atfedilen söz"],["Öğrenmek, zihni asla tüketmez.","Leonardo da Vinci"],
+    ["Basitlik, en yüksek gelişmişlik düzeyidir.","Leonardo da Vinci'ye atfedilen söz"],["Başarı, hazırlık ile fırsatın buluşmasıdır.","Seneca"],["Zorluklar zihni güçlendirir.","Seneca"],["Yavaş ilerlemekten korkma; durmaktan kork.","Konfüçyüs'e atfedilen söz"],["Bir yolculuk binlerce adımla başlar.","Lao Tzu"],
+    ["Kendine hâkim olmak en büyük zaferdir.","Platon"],["Merak, bilginin ilk adımıdır.","Louis Pasteur'ün düşüncesi"],["Şans, hazırlıklı zihinden yanadır.","Louis Pasteur'e atfedilen söz"],["Öğrenmenin güzel yanı, kimsenin onu senden alamamasıdır.","B. B. King'e atfedilen söz"],["Gelecek, bugün ne yaptığına bağlıdır.","Mahatma Gandhi'ye atfedilen söz"],["Eğitimin kökleri acıdır, fakat meyvesi tatlıdır.","Aristoteles"],["Zaferin en büyüğü, insanın kendisini yenmesidir.","Platon"],["Beni öldürmeyen şey, beni güçlendirir.","Friedrich Nietzsche, Putların Alacakaranlığı."],["İnsan, aşılması gereken bir şeydir.","Friedrich Nietzsche, Böyle Buyurdu Zerdüşt."],["Kim ilim öğrenmek için bir yola girerse Allah ona cennete giden yolu kolaylaştırır.","Hz. Muhammed (s.a.v.)"]
+  ];
+  const dayOfYear=Math.floor((new Date(today.getFullYear(),today.getMonth(),today.getDate())-new Date(today.getFullYear(),0,0))/86400000);
+  const quote=dailyQuotes[(dayOfYear-1+today.getMonth()*7)%dailyQuotes.length];
+  $("dailyQuote").textContent=quote[0];$("quoteAuthor").textContent="— "+quote[1];
+  $("quoteDate").textContent=new Intl.DateTimeFormat("tr-TR",{day:"numeric",month:"long",year:"numeric"}).format(today)+" · GÜNÜN DÜŞÜNCESİ";
+
   function toast(msg){const el=$("toast");el.textContent=msg;el.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display="none",3000)}
   function safeNum(v){const n=Number(v);return Number.isFinite(n)?n:0}
   function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -199,7 +218,7 @@
     e.preventDefault();const h=safeNum($("hours").value),m=safeNum($("minutes").value),seconds=(h*60+m)*60,count=safeNum($("questionCount").value);
     if(seconds<=0&&count<=0){toast("Süre veya soru sayısından en az biri 0'dan büyük olmalı.");return}
     const date=$("studyDate").value,subject=$("studySubject").value,type=$("studyType").value,note=$("studyNote").value.trim();
-    if(seconds>0){const ok=await saveRow("study_sessions",{user_id:currentUser.id,study_date:date,duration_seconds:seconds,note:`${subject} · ${type}${note?" | "+note:""}`});if(!ok)return}
+    if(seconds>0||note){const ok=await saveRow("study_sessions",{user_id:currentUser.id,study_date:date,duration_seconds:seconds,note:`${subject} · ${type}${note?" | "+note:""}`});if(!ok)return}
     if(count>0){const ok=await saveRow("question_logs",{user_id:currentUser.id,study_date:date,exam_type:"GENEL",subject,question_count:count});if(!ok)return}
     $("studyForm").reset();$("studyDate").value=date; $("hours").value=0;$("minutes").value=40;$("questionCount").value=0;
   });
@@ -208,15 +227,15 @@
     await saveRow("mock_exams",payload);$("examForm").reset();$("examDate").value=isoToday(new Date());["netTurkce","netMatematik","netSosyal","netFizik","netKimya","netBiyoloji"].forEach(id=>$(id).value=0);
   });
   function renderAll(){
-    const start=weekStart(),weeklyQ=questionRows.filter(x=>x.study_date>=start).reduce((a,x)=>a+safeNum(x.question_count),0),weeklyS=studyRows.filter(x=>x.study_date>=start).reduce((a,x)=>a+safeNum(x.duration_seconds),0),allQ=questionRows.reduce((a,x)=>a+safeNum(x.question_count),0);
-    $("weekQuestions").textContent=weeklyQ.toLocaleString("tr-TR");$("weekTime").textContent=durationText(weeklyS);$("allQuestions").textContent=allQ.toLocaleString("tr-TR");
-    $("studyDays").textContent=new Set([...studyRows.map(x=>x.study_date),...questionRows.map(x=>x.study_date)]).size;
+    const start=weekStart(),weeklyQ=questionRows.filter(x=>x.study_date>=start).reduce((a,x)=>a+safeNum(x.question_count),0),weeklyS=studyRows.filter(x=>x.study_date>=start).reduce((a,x)=>a+safeNum(x.duration_seconds),0);
+    $("weekQuestions").textContent=weeklyQ.toLocaleString("tr-TR");$("weekTime").textContent=durationText(weeklyS);
+    $("weekDays").textContent=new Set([...studyRows.filter(x=>x.study_date>=start).map(x=>x.study_date),...questionRows.filter(x=>x.study_date>=start).map(x=>x.study_date)]).size;$("studyDays").textContent=new Set([...studyRows.map(x=>x.study_date),...questionRows.map(x=>x.study_date)]).size;
     renderStudy();renderExams();renderChart();
   }
   function renderStudy(){
     const dates=[...new Set([...studyRows.map(x=>x.study_date),...questionRows.map(x=>x.study_date)])].sort((a,b)=>b.localeCompare(a));
     $("recordCount").textContent=dates.length+" gün";
-    const shown=showAllStudy?dates:dates.slice(0,5);
+    const shown=dates.slice(0,studyVisibleCount);
     if(!shown.length){$("studyList").innerHTML='<div class="empty">Henüz kayıt yok. İlk çalışma kaydını ekle!</div>';$ ("moreStudyBtn").classList.add("hidden");return}
     $("studyList").innerHTML=shown.map(date=>{
       const sessions=studyRows.filter(x=>x.study_date===date),questions=questionRows.filter(x=>x.study_date===date);
@@ -228,15 +247,27 @@
         const seconds=g.sessions.reduce((a,x)=>a+safeNum(x.duration_seconds),0),qcount=g.questions.reduce((a,x)=>a+safeNum(x.question_count),0);
         const sessionDeletes=g.sessions.map(x=>currentUser?`<button class="delete-btn" title="Çalışma süresini sil" aria-label="Çalışma süresini sil" onclick="deleteRow('study_sessions',${Number(x.id)},'Çalışma')">🗑️</button>`:"").join("");
         const questionDeletes=g.questions.map(x=>currentUser?`<button class="delete-btn" title="Soru kaydını sil" aria-label="Soru kaydını sil" onclick="deleteRow('question_logs',${Number(x.id)},'Soru çözümü')">🗑️</button>`:"").join("");
-        const meta=[seconds>0?`${durationText(seconds)} çalıştı`:"",qcount>0?`${qcount.toLocaleString("tr-TR")} soru çözdü`:""].filter(Boolean).join(" · ");
-        return `<div class="entry"><div><div class="entry-title">${esc(g.label)}</div><div class="entry-meta">${esc(meta||"Kayıt")}</div></div><div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end">${seconds>0?`<span class="entry-value">${durationText(seconds)}</span>${sessionDeletes}`:""}${qcount>0?`<span class="entry-value">${qcount.toLocaleString("tr-TR")} soru</span>${questionDeletes}`:""}</div></div>`;
+        // Süre ve soru sayısı zaten sağ sütunda gösteriliyor; sol sütunda kullanıcının notunu göster.
+        const notes=g.sessions.map(x=>parseNote(x.note).detail.trim()).filter(Boolean);
+        const noteText=notes.join(" · ");
+        return `<div class="entry"><div class="entry-main"><div class="entry-title">${esc(g.label)}</div>${noteText?`<div class="entry-meta entry-note">${esc(noteText)}</div>`:""}</div><div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end">${seconds>0?`<span class="entry-value">${durationText(seconds)}</span>${sessionDeletes}`:""}${qcount>0?`<span class="entry-value">${qcount.toLocaleString("tr-TR")} soru</span>${questionDeletes}`:""}</div></div>`;
       }).join("");
       const seconds=sessions.reduce((a,x)=>a+safeNum(x.duration_seconds),0),qcount=questions.reduce((a,x)=>a+safeNum(x.question_count),0);
-      return `<div class="exam-card"><div class="exam-top"><strong>${dateTR(date)}</strong><span class="pill">${qcount.toLocaleString("tr-TR")} soru · ${durationText(seconds)}</span></div>${lines}</div>`;
+      const d=new Date(date+"T12:00:00");
+      let weeklyBanner="";
+      if(d.getDay()===0){
+        const monday=new Date(d);monday.setDate(monday.getDate()-6);
+        const mondayISO=isoToday(monday);
+        const weeklyTotal=questionRows.filter(x=>x.study_date>=mondayISO&&x.study_date<=date).reduce((a,x)=>a+safeNum(x.question_count),0);
+        weeklyBanner=`<div class="week-summary"><span class="week-icon">✦</span><span>BU HAFTA ÇÖZÜLEN TOPLAM SORU</span><strong>${weeklyTotal.toLocaleString("tr-TR")} soru</strong></div>`;
+      }
+      return `${weeklyBanner}<div class="exam-card"><div class="exam-top"><strong>${dateTR(date)}</strong><span class="pill">${qcount.toLocaleString("tr-TR")} soru · ${durationText(seconds)}</span></div>${lines}</div>`;
     }).join("");
-    $("moreStudyBtn").classList.toggle("hidden",dates.length<=5);$("moreStudyBtn").textContent=showAllStudy?"Daha az göster ↑":"Devamını gör ↓";
+    const remaining=dates.length-studyVisibleCount;
+    $("moreStudyBtn").classList.toggle("hidden",remaining<=0);
+    $("moreStudyBtn").textContent=`Devamını gör · ${Math.min(5,remaining)} gün daha ↓`;
   }
-  $("moreStudyBtn").onclick=()=>{showAllStudy=!showAllStudy;renderStudy()};
+  $("moreStudyBtn").onclick=()=>{studyVisibleCount+=5;renderStudy()};
   function totalNet(x){return ["turkce","matematik","sosyal","fizik","kimya","biyoloji"].reduce((a,k)=>a+safeNum(x[k]),0)}
   function renderExams(){
     const rows=examRows.filter(x=>x.exam_type===chartType);const shown=showAllExams?rows:rows.slice(0,4);

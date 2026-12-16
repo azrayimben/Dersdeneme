@@ -50,3 +50,13 @@ Not: Supabase projesinin Auth ayarlarında bu e-posta ile giriş yapabilen kulla
 - Yönetici giriş formu sayfanın en altındaki küçük “Yönetici girişi” bağlantısına tıklanınca açılır.
 - Giriş formu varsayılan olarak kapalıdır; soru ekleme alanları yalnızca doğru yönetici hesabıyla giriş yapıldığında görünür.
 - Güncellenen önbellek sürümü nedeniyle eski sayfa stilleri yenilenir. Gerekirse siteyi kapatıp yeniden açın veya sert yenileme yapın.
+
+
+## Çevrimdışı PWA güncellemesi
+- `offline.js` Supabase isteklerinde başarılı SELECT sonuçlarını IndexedDB'ye kaydeder; bağlantı kesilince son önbellekli sonuçları gösterir.
+- Çevrimdışıyken INSERT/DELETE işlemleri ve Storage fotoğraf yüklemeleri IndexedDB gönderim kuyruğuna alınır. Bağlantı gelince ve yönetici oturumu geçerliyken otomatik denenir.
+- `sw.js` ana sayfa, alt sayfalar ve yerel dosyaları önbelleğe alır. Supabase/CDN/Google Fonts kaynakları ilk çevrimiçi ziyaret sırasında tarayıcı önbelleğine alınır.
+- Kurulum/indirme butonları ana sayfadadır. **Uygulamayı indir** proje ZIP dosyasını indirir; **Kısayol oluştur** ise tarayıcının yerel PWA kurulum penceresini açar. Tarayıcılar güvenlik nedeniyle web sayfasının kendiliğinden sessizce uygulama kurmasına izin vermez.
+- PWA ve Service Worker yalnızca HTTPS üzerinde (veya localhost'ta) çalışır. ZIP'i açıp tüm dosyaları aynı klasör yapısıyla GitHub Pages, Netlify ya da Vercel'e yükleyin.
+- Çevrimdışı kayıtların Supabase'e gönderilebilmesi için daha önce yönetici hesabıyla çevrimiçiyken giriş yapılmış olmalı; oturum süresi dolmuşsa yeniden giriş gerekir.
+- Önemli: Çevrimdışı önbellek cihaz/tarayıcı bazındadır. Tarayıcı verileri silinirse henüz eşitlenmemiş kuyruk da silinebilir. İlk kez açılan bir cihazın önceden indirilmemiş sayfaları ve harici kütüphaneleri internet olmadan indirmesi mümkün değildir.
